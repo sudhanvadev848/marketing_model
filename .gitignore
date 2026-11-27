@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.matplotlib/
+.ipython/
+.jupyter-runtime/

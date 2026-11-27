@@ -1,0 +1,58 @@
+path,sessions,support
+trousers → trousers,8702,0.362190959793557
+skirts → skirts,7320,0.3046699408973612
+blouses → blouses,6745,0.28073753433780074
+sale → sale,6009,0.2501040539415633
+trousers → trousers → trousers,5989,0.24927162240905684
+skirts → skirts → skirts,4978,0.20719220844085573
+blouses → blouses → blouses,4585,0.19083492882710398
+sale → sale → sale,4230,0.17605926912511446
+trousers → skirts,3010,0.12528094564222092
+trousers → blouses,2985,0.12424040622658786
+skirts → blouses,2840,0.1182052776159161
+blouses → sale,2603,0.10834096395571464
+trousers → trousers → skirts,2204,0.09173395488221094
+blouses → trousers,2089,0.08694747357029885
+trousers → trousers → blouses,2075,0.08636477149754433
+trousers → sale,1981,0.082452343294764
+skirts → trousers,1953,0.08128693914925497
+skirts → skirts → blouses,1921,0.07995504869724465
+trousers → blouses → blouses,1908,0.07941396820111546
+trousers → skirts → skirts,1870,0.0778323482893532
+skirts → blouses → blouses,1845,0.07679180887372014
+blouses → sale → sale,1809,0.07529343211520853
+blouses → blouses → sale,1773,0.0737950553566969
+blouses → skirts,1631,0.06788479147590111
+skirts → sale,1623,0.06755181886289853
+sale → blouses,1507,0.0627237159743611
+sale → trousers,1475,0.061391825522350785
+blouses → blouses → trousers,1389,0.05781236993257305
+trousers → trousers → sale,1367,0.05689669524681595
+sale → skirts,1354,0.056355614750686754
+blouses → trousers → trousers,1265,0.05265129443103305
+trousers → sale → sale,1251,0.05206859235827853
+skirts → skirts → trousers,1221,0.05081994505951885
+skirts → trousers → trousers,1204,0.05011237825688837
+blouses → blouses → skirts,1109,0.046158328477482725
+skirts → sale → sale,1050,0.0437026554565887
+skirts → skirts → sale,1048,0.04361941230333805
+sale → sale → blouses,1008,0.041954549238325145
+sale → sale → trousers,980,0.040789145092816115
+blouses → skirts → skirts,963,0.04008157829018563
+sale → trousers → trousers,929,0.03866644468492467
+sale → blouses → blouses,910,0.03787563472904354
+sale → sale → skirts,875,0.036418879547157244
+sale → skirts → skirts,853,0.03550320486140015
+trousers → skirts → blouses,403,0.016773495380004996
+skirts → blouses → sale,288,0.0119870140680929
+trousers → blouses → sale,260,0.010821609922583868
+skirts → trousers → blouses,196,0.008157829018563224
+trousers → blouses → trousers,185,0.007699991675684675
+trousers → skirts → sale,185,0.007699991675684675
+skirts → blouses → trousers,171,0.007117289602930159
+blouses → skirts → trousers,151,0.006284858070423708
+trousers → blouses → skirts,148,0.00615999334054774
+trousers → skirts → trousers,146,0.006076750187297095
+blouses → trousers → blouses,145,0.0060351286106717725
+blouses → trousers → skirts,139,0.005785399150919837
+trousers → sale → trousers,124,0.005161075501539998

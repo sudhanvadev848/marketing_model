@@ -1,0 +1,5 @@
+ipykernel
+matplotlib
+nbconvert
+pandas
+scipy>=1.11
