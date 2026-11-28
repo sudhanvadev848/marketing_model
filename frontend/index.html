@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Navigation Profiling for Marketing</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">NP</div>
+        <div>
+          <h1>Web Navigation Profiling</h1>
+          <p class="subtitle">Sequence Mining · Navigation Profiles · Chi-Square Geography Tests</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <span id="backend-status" class="status-pill status-loading">
+          <span class="dot"></span> Connecting...
+        </span>
+      </div>
+    </header>
+
+    <!-- Model Controls Bar -->
+    <section class="controls-bar" aria-label="Model Parameters">
+      <div class="control-group">
+        <label for="min-support">Min Support (%)</label>
+        <input id="min-support" type="number" min="0.1" max="50" step="0.1" value="0.5" />
+      </div>
+      <div class="control-group">
+        <label for="alpha">Significance (α)</label>
+        <select id="alpha">
+          <option value="0.01">0.01 (99%)</option>
+          <option value="0.05" selected>0.05 (95%)</option>
+          <option value="0.10">0.10 (90%)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="max-profiles">Max Profiles</label>
+        <input id="max-profiles" type="number" min="3" max="25" step="1" value="10" />
+      </div>
+      <div class="control-actions">
+        <button id="run-btn" class="btn btn-primary">Run Backend Model</button>
+        <button id="reset-btn" class="btn btn-ghost">Reset Defaults</button>
+      </div>
+    </section>
+
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key Metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">MSNBC News Sessions</span>
+        <strong id="kpi-msnbc-sessions" class="kpi-value">—</strong>
+        <span id="kpi-msnbc-paths" class="kpi-sub">— frequent paths</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Retail Clickstream Sessions</span>
+        <strong id="kpi-retail-sessions" class="kpi-value">—</strong>
+        <span id="kpi-retail-geo" class="kpi-sub">— Poland · — Other</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Significant Geo Profiles</span>
+        <strong id="kpi-geo-sig" class="kpi-value">—</strong>
+        <span id="kpi-geo-sub" class="kpi-sub">Bonferroni / FDR (B-Y)</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Online Shoppers (Regions)</span>
+        <strong id="kpi-online-sessions" class="kpi-value">—</strong>
+        <span class="kpi-sub">9 regional cohorts</span>
+      </article>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Dashboard Sections">
+      <button class="tab active" data-tab="overview" role="tab" aria-selected="true">Overview &amp; Charts</button>
+      <button class="tab" data-tab="msnbc" role="tab" aria-selected="false">MSNBC News Profiles</button>
+      <button class="tab" data-tab="retail" role="tab" aria-selected="false">Retail &amp; Geography Tests</button>
+      <button class="tab" data-tab="regions" role="tab" aria-selected="false">Region Visitor Details</button>
+      <button class="tab" data-tab="classifier" role="tab" aria-selected="false">Live Session Classifier</button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <main>
+      <!-- 1. Overview -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="two-col">
+          <article class="card">
+            <div class="card-header">
+              <h2>Top MSNBC Browsing Paths</h2>
+              <span class="badge">Support % of all sessions</span>
+            </div>
+            <div id="chart-msnbc-paths" class="chart-box"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Retail Profile Rates by Country</h2>
+              <span class="legend">
+                <span class="legend-item"><i class="swatch swatch-poland"></i> Poland</span>
+                <span class="legend-item"><i class="swatch swatch-other"></i> Other Known</span>
+              </span>
+            </div>
+            <div id="chart-retail-geo" class="chart-box"></div>
+          </article>
+        </div>
+
+        <article class="card mt-lg">
+          <div class="card-header">
+            <h2>Key Findings Summary</h2>
+            <span class="badge badge-accent">Live from Python Backend</span>
+          </div>
+          <div id="insights-list" class="insights-grid"></div>
+        </article>
+      </section>
+
+      <!-- 2. MSNBC -->
+      <section id="tab-msnbc" class="tab-panel">
+        <div class="two-col">
+          <article class="card">
+            <div class="card-header">
+              <h2>MSNBC Navigation Profiles</h2>
+              <span class="badge">Assigned Sessions</span>
+            </div>
+            <div class="table-wrap">
+              <table id="table-msnbc-profiles">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Profile Path</th>
+                    <th>Path Support</th>
+                    <th>Sessions</th>
+                    <th>Share</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>All Frequent MSNBC Paths</h2>
+              <input id="search-msnbc" class="search-input" type="search" placeholder="Filter paths (e.g. tech, sports)..." />
+            </div>
+            <div class="table-wrap scroll-tall">
+              <table id="table-msnbc-paths">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Browsing Path</th>
+                    <th>Sessions</th>
+                    <th>Support</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Retail & Geography -->
+      <section id="tab-retail" class="tab-panel">
+        <article class="card">
+          <div class="card-header">
+            <h2>Retail Geography Chi-Square Tests (Poland vs. Other Known Countries)</h2>
+            <span class="badge">Bonferroni &amp; Benjamini–Yekutieli FDR</span>
+          </div>
+          <div class="table-wrap">
+            <table id="table-retail-geo">
+              <thead>
+                <tr>
+                  <th>Profile</th>
+                  <th>Poland</th>
+                  <th>Other</th>
+                  <th>Diff (pp)</th>
+                  <th>Chi²</th>
+                  <th>p (raw)</th>
+                  <th>p (Bonf.)</th>
+                  <th>p (FDR)</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card mt-lg">
+          <div class="card-header">
+            <h2>Frequent Retail Browsing Paths</h2>
+            <input id="search-retail" class="search-input" type="search" placeholder="Filter retail paths..." />
+          </div>
+          <div class="table-wrap scroll-med">
+            <table id="table-retail-paths">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Browsing Path</th>
+                  <th>Sessions</th>
+                  <th>Support</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Regions -->
+      <section id="tab-regions" class="tab-panel">
+        <article class="card">
+          <div class="card-header">
+            <h2>Online Shoppers Visitor Details by Region</h2>
+            <span class="badge">UCI Online Shoppers Dataset</span>
+          </div>
+          <div class="table-wrap">
+            <table id="table-regions">
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>Sessions</th>
+                  <th>Visitor Composition (Returning / New / Other)</th>
+                  <th>Med. Admin</th>
+                  <th>Med. Info</th>
+                  <th>Med. Product</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5. Live Session Classifier -->
+      <section id="tab-classifier" class="tab-panel">
+        <div class="two-col">
+          <article class="card">
+            <div class="card-header">
+              <h2>Build a Browsing Session</h2>
+              <div class="seg-control" role="group" aria-label="Dataset Selector">
+                <button class="seg-btn active" data-dataset="msnbc">MSNBC News</button>
+                <button class="seg-btn" data-dataset="retail">Retail Shop</button>
+              </div>
+            </div>
+            <p class="muted">Click page categories in order to simulate a user's clickstream, then classify it using the live Python backend.</p>
+
+            <div id="category-chips" class="chip-grid"></div>
+
+            <div class="sequence-box">
+              <div class="sequence-header">
+                <span>Current Session Sequence</span>
+                <button id="clear-seq-btn" class="btn-link">Clear</button>
+              </div>
+              <div id="sequence-preview" class="sequence-preview empty">No pages selected yet — click categories above</div>
+            </div>
+
+            <div class="classifier-actions">
+              <button id="classify-btn" class="btn btn-primary" disabled>Classify Session</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Predicted Navigation Profile</h2>
+              <span class="badge">Real-time Backend Result</span>
+            </div>
+            <div id="classify-result" class="classify-result empty-state">
+              <p>Build a sequence on the left and click <strong>Classify Session</strong> to see which navigation profile it matches.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
